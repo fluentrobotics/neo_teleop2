@@ -10,7 +10,7 @@ from moveit_configs_utils import MoveItConfigsBuilder
 
 def generate_launch_description():
     config = os.path.join(
-        get_package_share_directory("neo_teleop2"), "launch", "default.yaml"
+        get_package_share_directory("neo_teleop2"), "launch", "neo_teleop.yaml"
     )
     ur_teleop_config = os.path.join(
         get_package_share_directory("neo_teleop2"), "launch", "ur_teleop.yaml"
