@@ -1,0 +1,55 @@
+# Settings for the Nintendo Switch Pro Controller.
+#
+# ZL                                     ZR
+#  L                                      R
+#
+#       LU        MINUS   PLUS       X  
+#    LL LC LR     CIRC    HOME     Y   A
+#       LD                           B
+#
+#            DU               RU
+#          DL  DR          RL RC RR
+#            DD               RD
+#
+#  B = Button (0-indexed)
+#  A = Axis (0-indexed)
+#
+# B7                                     B8
+# B5                                     B6
+#
+#        A1+        B9     B10      B2
+#    A0+ B12 A0-    B4     B11    B3  B1
+#        A1-                        B0
+#         
+#            A5+              A3+
+#         A4+   A4-       A2+ B13 A2-
+#            A5-              A3-
+
+/**:
+  joy_node:
+    ros__parameters:
+      device_name: "Pro Controller"
+      deadzone: 0.12
+
+  neo_teleop2_node:
+    ros__parameters:
+      axis_linear_x: 1
+      axis_linear_y: 0
+      axis_angular_z: 2
+      deadman_button: 6
+
+  ur_teleop_node:
+    ros__parameters:
+      gripper_grip_button: 0
+      gripper_release_button: 1
+      freedrive_deadman_button: 7
+      servo_deadman_button: 5
+      wholebody_deadman_button: 8
+      reset_pose_button: 12
+      zero_ftsensor_button: 2
+      servo_x_axis: 2
+      servo_y_axis: 3
+      servo_z_axis: 1
+      servo_roll_axis: 5
+      servo_pitch_axis: 4
+      servo_yaw_axis: 0

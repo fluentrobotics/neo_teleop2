@@ -2,13 +2,30 @@
 
 import os
 
-import launch
 import launch_ros.actions
 from ament_index_python.packages import get_package_share_directory
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
+from launch_ros.substitutions import FindPackageShare
 from moveit_configs_utils import MoveItConfigsBuilder
+
+import launch
 
 
 def generate_launch_description():
+    controller_arg = DeclareLaunchArgument(
+        "controller",
+        default_value="logitech_f710",
+        choices=["logitech_f710", "nintendo_hac013"],
+        description="Controller mapping to use.",
+    )
+    controller_config = PathJoinSubstitution(
+        [
+            FindPackageShare("neo_teleop2"),
+            "launch",
+            [LaunchConfiguration("controller"), ".yaml"],
+        ]
+    )
     config = os.path.join(
         get_package_share_directory("neo_teleop2"), "launch", "neo_teleop.yaml"
     )
@@ -55,12 +72,13 @@ def generate_launch_description():
 
     return launch.LaunchDescription(
         [
+            controller_arg,
             launch_ros.actions.Node(
                 package="neo_teleop2",
                 executable="neo_teleop2_node",
                 output="screen",
                 name="neo_teleop2_node",
-                parameters=[config],
+                parameters=[config, controller_config],
             ),
             launch_ros.actions.Node(
                 package="neo_teleop2",
@@ -72,6 +90,7 @@ def generate_launch_description():
                 # name="ur_teleop_node",
                 parameters=[
                     ur_teleop_config,
+                    controller_config,
                     moveit_config.robot_description,
                     moveit_config.robot_description_semantic,
                     moveit_config.robot_description_kinematics,
@@ -82,7 +101,7 @@ def generate_launch_description():
                 executable="joy_node",
                 output="screen",
                 name="joy_node",
-                parameters=[config],
+                parameters=[controller_config],
             ),
         ]
     )

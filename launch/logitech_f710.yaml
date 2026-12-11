@@ -1,0 +1,58 @@
+# Settings for the Logitech Wireless Gamepad F710.
+# Mapping based on "D" (D/X switch at the top face)
+# and "mode" button off (not illuminated).
+#
+# LT                                    RT
+# LB                                    RB
+#
+#    DU       BACK      START       Y
+#  DL  DR          LOGI           X   B
+#    DD       MODE      VIBR        A
+#         
+#         LU                   RU
+#      LL LC LR             RL RC RR
+#         LD                   RD
+#
+#
+#  B = Button (0-indexed)
+#  A = Axis (0-indexed)
+#
+# B6                                     B7
+# B4                                     B5
+#
+#    A5+        B8        B9         B3
+# A4+   A4-         None           B0  B2
+#    A5-       None      None        B1
+#         
+#         A1+                  A3+
+#     A0+ B10 A0-          A2+ B11 A2-
+#         A1-                  A3-
+
+/**:
+  joy_node:
+    ros__parameters:
+      device_name: "Logitech Cordless RumblePad 2"
+      deadzone: 0.12
+
+  neo_teleop2_node:
+    ros__parameters:
+      axis_linear_x: 1
+      axis_linear_y: 0
+      axis_angular_z: 2
+      deadman_button: 5
+  
+  ur_teleop_node:
+    ros__parameters:
+      gripper_grip_button: 1
+      gripper_release_button: 2
+      freedrive_deadman_button: 6
+      servo_deadman_button: 4
+      wholebody_deadman_button: 7
+      reset_pose_button: 10
+      zero_ftsensor_button: 3
+      servo_x_axis: 2
+      servo_y_axis: 3
+      servo_z_axis: 1
+      servo_roll_axis: 5
+      servo_pitch_axis: 4
+      servo_yaw_axis: 0
